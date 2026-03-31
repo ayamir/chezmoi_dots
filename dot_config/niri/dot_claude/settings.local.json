@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(niri msg:*)",
+      "Bash(update-desktop-database:*)"
+    ]
+  }
+}
