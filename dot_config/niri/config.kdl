@@ -39,17 +39,17 @@ input {
 // 如需配置分辨率/缩放/位置，取消注释并修改
 // 显示器名称可用 `niri msg outputs` 查看
 
-// output "eDP-1" {
-//     scale 1.5
-//     mode "2560x1600@120.000"
-//     position x=0 y=0
-// }
-//
-// output "DP-3" {
-//     scale 1.5
-//     mode "3840x2160@60.000"
-//     position x=1707 y=0
-// }
+output "eDP-1" {
+    scale 1.5
+    mode "2560x1600@120.000"
+    position x=0 y=0
+}
+
+output "DP-3" {
+    scale 1.5
+    mode "3840x2160@60.000"
+    position x=1707 y=0
+}
 
 // ── 布局 ──────────────────────────────────────────────────────────────────────
 
@@ -136,13 +136,13 @@ hotkey-overlay { skip-at-startup; }
 // ── 工作区定义 ────────────────────────────────────────────────────────────────
 // 预定义 9 个命名工作区，供 window-rule 的 open-on-workspace 引用
 
-workspace "1"
-workspace "2"
-workspace "3"
-workspace "4"
-workspace "5"
-workspace "6"
-workspace "7"
+workspace "1" { open-on-output "DP-3"; }
+workspace "2" { open-on-output "DP-3"; }
+workspace "3" { open-on-output "DP-3"; }
+workspace "4" { open-on-output "DP-3"; }
+workspace "5" { open-on-output "DP-3"; }
+workspace "6" { open-on-output "DP-3"; }
+workspace "7" { open-on-output "DP-3"; }
 
 // ── 窗口规则 ──────────────────────────────────────────────────────────────────
 // app-id 可用 `niri msg windows` 查看，title 支持正则
@@ -227,7 +227,7 @@ window-rule {
 
 binds {
     // ── 应用启动 ──
-    Mod+Return { spawn "alacritty" "--class" "f4h"; }  // 终端
+    Mod+Return { spawn "ghostty" "--class=f4h"; }  // 终端
     Alt+Space  { spawn "noctalia-shell" "ipc" "call" "launcher" "toggle"; }  // noctalia 内置启动器
     Mod+E      { spawn "dolphin"; }           // 文件管理器（KDE）
     Mod+Shift+x { spawn "copyq" "toggle"; }
